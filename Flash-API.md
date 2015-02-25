@@ -4,8 +4,6 @@
 ### Click import SWC file 
 ![](http://www.gamedistribution.com/images/api/2.JPG)
 
-![](http://www.gamedistribution.com/images/api/3.JPG)
-
 ### Include Code
 ![](http://www.gamedistribution.com/images/api/4.JPG)
 
@@ -14,77 +12,58 @@
 
 ## Methods
 	/**
-	 * FGS Logger initializes the API.  You must do this first before anything else!
-	 * @param	GameId			Your game id from GameDistribution
-	 * @param	FGSId		Your game guid from GameDistribution
+	 * Logger initializes the API.  You must create GDApi first before doing anything else. It is a singleton class.
+	 * @param	gID		Your game id from GameDistribution
+	 * @param	guid		Your game guid from GameDistribution
 	 * @param	root		Should be root to detect the page
 	 */		
-	FGSLogger.Log(GameId:String, FGSId:String, root:DisplayObject); 		
+        GDLogger({gid:gID,userid : guid, root : DisplayObject});
 
 	/**
-	 * FGS Logger sends how many times 'PlayGame' is called. If you invoke 'PlayGame' many times, it increases 
-	 * 'PlayGame' counter and sends this counter value. 
-	 */		
-	FGSLogger.PlayGame();
+	* API sends how many times 'Play Button' is clicked. If you invoke 'PlayGame' many times, it increases 'PlayGame' counter and sends this counter value. 
+	*/				
+	PlayGame();
 
 	/**
-	 * FGS Logger sends how many times 'CustomLog' that is called related to given by _key name. If you invoke 
-	 * 'CustomLog' many times, it increases 'CustomLog' counter and sends this counter value. 
-	 * @param	key		Your custom key it should be maximum 10 chars
+	 * API sends how many times 'CustomLog' that is called related to given by _key name. If you invoke 'CustomLog' many times, it increases 'CustomLog' counter and sends this counter value. 
 	 */		
-	FGSLogger.CustomLog(Key:String);
+	 * @param	_key		Your custom key it should be maximum 10 chars
+	 */		
+	CustomLog(_key:String);
 
 	/**
 	 * Sets the API to use SSL-only for all communication
 	 */
-	FGSLogger.SetSSL();
+	SetSSL();
 
 ## Properties
 
 	/**
 	 * Set Blocked Screen Text.
 	 */
-	FGSLogger.BlockText = "Please visit our site www.GameDistribution.com";
-
-	/**
-	 * Check for blocking links.
-	 */
-	FGSLogger.EnableBlockLinksChecking = true;
-
-	/**
-	 * Show Banner.
-	 */
-	FGSLogger.EnableBanner = true;
-
-	/**
-	 * While cheking blocking links API gets domain list from server, If you are 
-	 * ignoring network reachable to the server for any reason like no internet connection or 
-	 * allownetworking state, your game always will work. GameInit() will be 
-	 * Invoked by FGSEvent.ISALLOWED_LINKS 
-	 */	
-	FGSLogger.IgnoreNetworkReachable = true;
+	BlockText = "Please visit our site www.GameDistribution.com";
 
 ## Events
 
 	/**
 	 * Triggered by block links checking state
 	 */
-	FGSEvent.ISALLOWED_LINKS
+	GDEvent.SITE_NOTALLOWED
 
 	/**
 	 * Triggered by your game localy running state
 	 */
-	FGSEvent.ISRUNNING_LOCAL
+	GDEvent.RUNNING_LOCAL
 
 	/**
-	 * Banner Showing state
+	 * Banner is started
 	 */
-	FGSEvent.ISBANNER_STARTED
+	GDEvent.BANNER_STARTED
 
 	/**
-	 * Banner Closed state
+	 * Banner is closed
 	 */
-	FGSEvent.ISBANNER_CLOSED
+	GDEvent.BANNER_CLOSED
 
 ## Examples
 
@@ -95,46 +74,35 @@
 	// Game constructor
 	public function Main() 
 	{			
-		// FGS					
-		FGSLogger.addEventListener(FGSEvent.ISALLOWED_LINKS,onIsAllowedLinks);
-		FGSLogger.addEventListener(FGSEvent.ISRUNNING_LOCAL,onIsRunningLocal);
-		FGSLogger.addEventListener(FGSEvent.ISBANNER_CLOSED,onIsBannerClosed);
-		FGSLogger.addEventListener(FGSEvent.ISBANNER_STARTED,onIsBannerStarted);
-		FGSLogger.BlockText = "Please visit our site www.GameDistribution.com";
-		FGSLogger.EnableBlockLinksChecking = true;
-		FGSLogger.EnableBanner = true;								
-		FGSLogger.IgnoreNetworkReachable = true;
-		FGSLogger.Log("xxx","xxx",root);
-		FGSLogger.EnabledDebug = true;	
-
+		// GD Analytics			
+		var GdAPI = new GDLogger({gid:"1e913e1b06ead0b66e30b6867bf63549",userid : "82b343c2-7535-41f8-a620-c518e96de8f6-s1", root : root});
+		GdAPI.BlockText = "Please visit our site <a href='www.gamedistribution.com'>www.gamedistribution.com</a>";				
+		GdAPI.addEventListener(GDEvent.BANNER_CLOSED,onBannerClosed);
+		GdAPI.addEventListener(GDEvent.BANNER_STARTED,onBannerStarted);
+		GdAPI.addEventListener(GDEvent.SITE_NOTALLOWED,onIsAllowedLinks);
+		GdAPI.addEventListener(GDEvent.RUNNING_LOCAL,onIsRunningLocal);
+		GdAPI.EnabledDebug = true;	
+			
 		// Game Init. 
 		GameInit();
 	}
 
-	private function onIsBannerClosed(e:FGSEvent):void
+	private function onIsBannerClosed(e:Event):void
 	{
 		GameResume();	// You can resume your game		
 	}
 	
-	private function onIsBannerStarted(e:FGSEvent):void
+	private function onIsBannerStarted(e:Event):void
 	{
 		GamePause();	// You can stop or pause your game		
 	}
 
-	private function onIsAllowedLinks(e:FGSEvent):void
+	private function onIsAllowedLinks(e:Event):void
 	{
-		var isAllowedLinks:Boolean = Boolean(e.data);
-		if (isAllowedLinks)
-		{
-			GameStop();	// If links are not blocked by web site, you can stop or pause your game		
-		}
+		GameStop();	// If links are not blocked by web site, you can stop or pause your game		
 	}
 
-	private function onIsRunningLocal(e:FGSEvent):void
+	private function onIsRunningLocal(e:Event):void
 	{
-		var isRunningLocal:Boolean = Boolean(e.data);
-		if (isRunningLocal)
-		{
-			trace("Game is locally running..");			
-		}
+		trace("Game is locally running..");			
 	}
