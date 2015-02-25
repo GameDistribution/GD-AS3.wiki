@@ -65,6 +65,11 @@
 	 */
 	GDEvent.BANNER_CLOSED
 
+	/**
+	 * API is not loaded
+	 */
+	GDEvent.API_NOTLOADED
+
 ## Examples
 
 	/**
@@ -81,10 +86,16 @@
 		GdAPI.addEventListener(GDEvent.BANNER_STARTED,onBannerStarted);
 		GdAPI.addEventListener(GDEvent.SITE_NOTALLOWED,onIsAllowedLinks);
 		GdAPI.addEventListener(GDEvent.RUNNING_LOCAL,onIsRunningLocal);
+		GdAPI.addEventListener(GDEvent.API_NOTLOADED,onApiNotLoaded);
 		GdAPI.EnabledDebug = true;	
 			
 		// Game Init. 
 		GameInit();
+	}
+
+	private function onApiNotLoaded(e:Event):void
+	{
+		GameResume();	// When API is not loaded, resume game.		
 	}
 
 	private function onIsBannerClosed(e:Event):void
