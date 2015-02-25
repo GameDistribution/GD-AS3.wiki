@@ -1,14 +1,14 @@
 ### Importing SWC 
-![](http://www.gamedistribution.com/images/api/1.JPG)
+![](http://www.gamedistribution.com/images/api/1.JPG?t=1)
 
 ### Click import SWC file 
-![](http://www.gamedistribution.com/images/api/2.JPG)
+![](http://www.gamedistribution.com/images/api/2.JPG?t=1)
 
 ### Include Code
-![](http://www.gamedistribution.com/images/api/4.JPG)
+![](http://www.gamedistribution.com/images/api/4.JPG?t=1)
 
 ### Initialize the API
-![](http://www.gamedistribution.com/images/api/5.JPG)
+![](http://www.gamedistribution.com/images/api/5.JPG?t=1)
 
 ## Methods
 	/**
