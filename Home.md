@@ -32,6 +32,18 @@
 	CustomLog(_key:String);
 
 	/**
+	 * API reshows banner. For example you need to show banner before starting a level, you can call ShowBanner("level1")
+	 */		
+	 * @param	_key		It should be maximum 10 chars
+	 */		
+	ShowBanner({_key:"keyword"});
+
+	/**
+	 * It closes Banner
+	 */
+	CloseBanner();
+
+	/**
 	 * Sets the API to use SSL-only for all communication
 	 */
 	SetSSL();
