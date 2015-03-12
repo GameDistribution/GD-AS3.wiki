@@ -32,7 +32,7 @@
 	CustomLog(_key:String);
 
 	/**
-	 * API reshows banner. For example you need to show banner before starting a level, you can call ShowBanner("level1")
+	 * API reshows banner. For example you need to show banner before starting a level, you can call ShowBanner({_key:"level1"}), if you need to show sample banner for ONLY test purpose, call ShowBanner({test:true})
 	 */		
 	 * @param	_key		It should be maximum 10 chars
 	 */		
