@@ -110,12 +110,12 @@
 		GameResume();	// When API is not loaded, resume game.		
 	}
 
-	private function onIsBannerClosed(e:Event):void
+	private function onBannerClosed(e:Event):void
 	{
 		GameResume();	// You can resume your game		
 	}
 	
-	private function onIsBannerStarted(e:Event):void
+	private function onBannerStarted(e:Event):void
 	{
 		GamePause();	// You can stop or pause your game		
 	}
