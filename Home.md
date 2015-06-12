@@ -129,3 +129,24 @@
 	{
 		trace("Game is locally running..");			
 	}
+
+## Example for showing Banner
+
+	/**
+	 * Banner Example
+	 * Bu method ile level aralarında yada isteğe bağlı bir zamanda banner gösterimini yapabilirsiniz.
+	 * Banner gösterimi olduğu durumda GDEvent.BANNER_STARTED event'i tetiklenir ve bu sayede oyunuzu durdurabilirsiniz.
+	 * Banner'ın gösterimi otomatik olarak yada kullanıcı tarafından kapatılmasıyla GDEvent.BANNER_CLOSED
+	 * event'i tetiklenir ve oyununuza kaldığınız yerden devam etmesini sağlayabilirsiniz.
+	 * ShowBanner method'unun kullanılması her zaman Banner gösterimi yapacağı anlamına gelmez.
+	 * Sizin belirlediğiniz sürenin sonunda Banner gösterimi yapılacaktır. Mesela, Banner gösterim
+	 * süresini 1 dakika yapmanız durumunda, ShowBanner method'u çağırılsa bile bir sonraki gösterim
+	 * belirtiğiniz zaman sonra tekrar ShowBanner method'unun çağırılmasıyla gösterilecektir.
+	 * Bu zaman süresi ayarını, Preroll gösterim durumunu http://analytics.gamedistribution.com 'dan 
+	 * yapabilirsiniz.  	 
+	 */
+
+	private function ShowLevelBanner(level:int):void
+	{
+		GdAPI.ShowBanner({_key:"level"+level});		
+	}
