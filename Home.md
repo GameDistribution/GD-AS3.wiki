@@ -12,7 +12,8 @@
 
 ## Methods
 	/**
-	 * Logger initializes the API.  You must create GDApi first before doing anything else. It is a singleton class.
+	 * Logger initializes the API.  You must create GDApi first before doing anything else. 
+	 * It is a singleton class.
 	 * @param	gID		Your game id from GameDistribution
 	 * @param	guid		Your game guid from GameDistribution
 	 * @param	root		Should be root to detect the page
@@ -20,12 +21,15 @@
         GDLogger({gid:gID,userid : guid, root : DisplayObject});
 
 	/**
-	* API sends how many times 'Play Button' is clicked. If you invoke 'PlayGame' many times, it increases 'PlayGame' counter and sends this counter value. 
+	* API sends how many times 'Play Button' is clicked. If you invoke 'PlayGame' many times, 
+	 * it increases 'PlayGame' counter and sends this counter value. 
 	*/				
 	PlayGame();
 
 	/**
-	 * API sends how many times 'CustomLog' that is called related to given by _key name. If you invoke 'CustomLog' many times, it increases 'CustomLog' counter and sends this counter value. 
+	 * API sends how many times 'CustomLog' that is called related to given by _key name. 
+	 * If you invoke 'CustomLog' many times, it increases 'CustomLog' counter and 
+	 * sends this counter value. 
 	 */		
 	 * @param	_key		Your custom key it should be maximum 10 chars
 	 */		
