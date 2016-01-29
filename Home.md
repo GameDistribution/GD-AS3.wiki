@@ -153,6 +153,7 @@
 
 	/**
 	 * Banner Example
+	 * It fires the banner after timeout period. You cannot invoke method every calling of function.
 	 */
 
 	private function ShowLevelBanner(level:int):void
