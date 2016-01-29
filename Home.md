@@ -80,6 +80,11 @@
 	GDEvent.BANNER_STARTED
 
 	/**
+	 * Banner is recieved from the server
+	 */
+	GDEvent.BANNER_RECEIVED
+
+	/**
 	 * Banner is closed
 	 */
 	GDEvent.BANNER_CLOSED
@@ -103,8 +108,9 @@
 		GdAPI.BlockText = "Please visit our site <a href='www.gamedistribution.com'>www.gamedistribution.com</a>";				
 		GdAPI.addEventListener(GDEvent.BANNER_CLOSED,onBannerClosed);
 		GdAPI.addEventListener(GDEvent.BANNER_STARTED,onBannerStarted);
-		GdAPI.addEventListener(GDEvent.SITE_NOTALLOWED,onIsAllowedLinks);
-		GdAPI.addEventListener(GDEvent.RUNNING_LOCAL,onIsRunningLocal);
+		GdAPI.addEventListener(GDEvent.BANNER_RECEIVED,onBannerReceived);
+		GdAPI.addEventListener(GDEvent.SITE_NOTALLOWED,onAllowedLinks);
+		GdAPI.addEventListener(GDEvent.RUNNING_LOCAL,onRunningLocal);
 		GdAPI.addEventListener(GDEvent.API_NOTLOADED,onApiNotLoaded);
 		GdAPI.EnabledDebug = true;	
 			
@@ -127,30 +133,26 @@
 		GamePause();	// You can stop or pause your game		
 	}
 
-	private function onIsAllowedLinks(e:Event):void
+	private function onBannerReceived(e:GDEvent):void  
+	{  
+		Log("Banner received...\nDimensions:" + e.data.dimensions+ "\nTime:"+e.data.remainingTime+ "\nisInterstitial:"+e.data.isInterstitial);
+		
+	} 
+
+	private function onAllowedLinks(e:Event):void
 	{
 		GameStop();	// If links are not blocked by web site, you can stop or pause your game		
 	}
 
-	private function onIsRunningLocal(e:Event):void
+	private function onRunningLocal(e:Event):void
 	{
 		trace("Game is locally running..");			
 	}
 
-## Example for showing Banner
+## Example for showing banner between two levels
 
 	/**
 	 * Banner Example
-	 * Bu method ile level aralarında yada isteğe bağlı bir zamanda banner gösterimini yapabilirsiniz.
-	 * Banner gösterimi olduğu durumda GDEvent.BANNER_STARTED event'i tetiklenir ve bu sayede oyunuzu durdurabilirsiniz.
-	 * Banner'ın gösterimi otomatik olarak yada kullanıcı tarafından kapatılmasıyla GDEvent.BANNER_CLOSED
-	 * event'i tetiklenir ve oyununuza kaldığınız yerden devam etmesini sağlayabilirsiniz.
-	 * ShowBanner method'unun kullanılması her zaman Banner gösterimi yapacağı anlamına gelmez.
-	 * Sizin belirlediğiniz sürenin sonunda Banner gösterimi yapılacaktır. Mesela, Banner gösterim
-	 * süresini 1 dakika yapmanız durumunda, ShowBanner method'u çağırılsa bile bir sonraki gösterim
-	 * belirtiğiniz zaman sonra tekrar ShowBanner method'unun çağırılmasıyla gösterilecektir.
-	 * Bu zaman süresi ayarını, Preroll gösterim durumunu http://analytics.gamedistribution.com 'dan 
-	 * yapabilirsiniz.  	 
 	 */
 
 	private function ShowLevelBanner(level:int):void
