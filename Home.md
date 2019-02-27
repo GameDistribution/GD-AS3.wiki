@@ -1,15 +1,19 @@
 ![](https://i.imgur.com/WcmG0Od.png)
 1. Importing SWC 
-![](http://www.gamedistribution.com/images/api/1.JPG?t=1)
+
+![](https://i.imgur.com/mRgXUZc.jpg)
 
 2. Click import SWC file 
-![](http://www.gamedistribution.com/images/api/2.JPG?t=1)
+
+![](https://i.imgur.com/BbcXD78.jpg)
 
 3. Include Code
-![](http://www.gamedistribution.com/images/api/4.JPG?t=1)
+
+![](https://i.imgur.com/dAplVMm.jpg)
 
 4. Initialize the API
-![](http://www.gamedistribution.com/images/api/5.JPG?t=1)
+
+![](https://i.imgur.com/5MiDCwZ.jpg)
 
 ## Methods
 	/**
